@@ -279,7 +279,6 @@ function bacaPlat(bolehKosong: boolean = false, nilaiLama: string = ""): string 
 // BAGIAN 2 - TESSA: Perhitungan biaya parkir (integrasi operator, if, switch, nested)
 // =====================================================================
 
-// Fungsi menghitung biaya parkir (4 parameter bertipe, return: RincianBiaya)
 function hitungBiaya(
   kendaraan: number,
   hari: number,
