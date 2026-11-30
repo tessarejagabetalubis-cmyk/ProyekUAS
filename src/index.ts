@@ -1,3 +1,4 @@
+console.log("Hello console");
 // =====================================================================
 // KASIR TARIF PARKIR BERBASIS CLI (TypeScript) - UAS Pemrograman Dasar
 // Pengembangan dari proyek UTS: ditambah loop, array, fungsi, CRUD, dan Search
