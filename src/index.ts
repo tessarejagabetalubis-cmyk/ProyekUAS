@@ -279,15 +279,107 @@ function bacaPlat(bolehKosong: boolean = false, nilaiLama: string = ""): string 
 // BAGIAN 2 - TESSA: Perhitungan biaya parkir (integrasi operator, if, switch, nested)
 // =====================================================================
 
-// (SEMENTARA / STUB) Tessa akan mengganti seluruh fungsi ini dengan versi lengkap
 function hitungBiaya(
   kendaraan: number,
   hari: number,
   lamaMenit: number,
   member: boolean
 ): RincianBiaya {
-  // Sementara semua nilai 0 supaya program tetap bisa dijalankan
-  return { jam: 0, tambahanHari: 0, diskonPersen: 0, gratisJam1: false, total: 0 };
+  // Sisa menit dengan operator modulus (%): menit yang tidak genap 60
+  const sisaMenit: number = lamaMenit % 60;
+  // Jam penuh = menit dikurangi sisa, lalu dibagi 60 memakai compound /=
+  let jam: number = lamaMenit - sisaMenit;
+  jam /= 60;
+  // IF 1: jika ada sisa menit, jam dibulatkan ke atas (jam += 1)
+  if (sisaMenit > 0) {
+    jam += 1;
+  }
+
+  // Variabel tarif yang akan ditentukan oleh switch kendaraan
+  let tarifPertama: number = 0;
+  let tarifLanjut: number = 0;
+  // Penanda jam pertama gratis (awalnya tidak berhak)
+  let gratisJam1: boolean = false;
+
+  // SWITCH 1: menentukan tarif berdasarkan jenis kendaraan
+  switch (kendaraan) {
+    case 1: // Motor
+      tarifPertama = 2000;
+      tarifLanjut = 1000;
+      break;
+    case 2: // Mobil
+      tarifPertama = 4000;
+      tarifLanjut = 2000;
+      // IF 2 (nested tingkat 2): parkir lebih dari 5 jam, tarif lanjut turun
+      if (jam > 5) {
+        // Compound -=: tarif lanjut dikurangi Rp500 per jam
+        tarifLanjut -= 500;
+        // IF 3 (nested tingkat 3, kondisi majemuk &&): member di hari kerja
+        if (member && hari === 1) {
+          // Member mobil di hari kerja berhak jam pertama gratis
+          gratisJam1 = true;
+        }
+      }
+      break;
+    case 3: // Bus
+      tarifPertama = 8000;
+      tarifLanjut = 4000;
+      break;
+    default: // kode tidak dikenal (tidak terjadi karena sudah divalidasi)
+      break;
+  }
+
+  // Variabel tambahan biaya berdasarkan hari
+  let tambahanHari: number = 0;
+  // SWITCH 2: menentukan biaya tambahan berdasarkan jenis hari
+  switch (hari) {
+    case 1: // Senin-Jumat
+      tambahanHari = 0;
+      break;
+    case 2: // Sabtu
+      tambahanHari = 2000;
+      break;
+    case 3: // Minggu
+      tambahanHari = 4000;
+      // IF 4 (nested): khusus bus di hari Minggu ditambah lagi Rp4.000
+      if (kendaraan === 3) {
+        tambahanHari += 4000;
+      }
+      break;
+    default: // kode tidak dikenal
+      break;
+  }
+
+  // Biaya jam lanjutan = (jam - 1) lalu dikali tarif lanjut memakai compound *=
+  let biayaLanjut: number = jam - 1;
+  biayaLanjut *= tarifLanjut;
+  // Total awal = tarif jam pertama + biaya jam lanjutan
+  let total: number = tarifPertama + biayaLanjut;
+
+  // IF 5: jika berhak jam pertama gratis, total dikurangi tarif jam pertama
+  if (gratisJam1) {
+    total -= tarifPertama;
+  }
+  // Menambahkan biaya tambahan hari ke total
+  total += tambahanHari;
+
+  // Persentase diskon member (awalnya 0)
+  let diskonPersen: number = 0;
+  // IF 6 (rantai if / else if / else): diskon berdasarkan status member dan total
+  if (member && total >= 15000) {
+    diskonPersen = 15; // member dengan total besar: diskon 15%
+  } else if (member) {
+    diskonPersen = 10; // member biasa: diskon 10%
+  } else {
+    diskonPersen = 0; // bukan member: tanpa diskon
+  }
+
+  // Mengurangi total dengan nilai diskon (compound -=) lalu dibulatkan
+  total -= (total * diskonPersen) / 100;
+  total = Math.round(total);
+
+  // Mengembalikan seluruh hasil perhitungan dalam satu objek
+  return { jam, tambahanHari, diskonPersen, gratisJam1, total };
 }
 
 // #####################################################################
