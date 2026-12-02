@@ -429,14 +429,68 @@ function tambahData(): void {
 // BAGIAN 4 - DITA: Fitur Read (semua data + detail by ID) dan Update
 // =====================================================================
 
-// (SEMENTARA / STUB) Dita akan mengganti fungsi ini
+// Fungsi menampilkan seluruh data (tanpa parameter, void)
 function tampilSemuaData(): void {
-  console.log("Fitur Read semua data belum dikerjakan.");
+  // Judul fitur
+  console.log("\n--- DAFTAR SEMUA TRANSAKSI ---");
+  // Penanganan data kosong: tampilkan pesan khusus lalu keluar dari fungsi
+  if (daftarTransaksi.length === 0) {
+    console.log("Belum ada data transaksi parkir.");
+    return;
+  }
+  // Menampilkan judul kolom
+  cetakJudulTabel();
+  // LOOP for: mencetak setiap transaksi berdasarkan indeks
+  for (let i = 0; i < daftarTransaksi.length; i++) {
+    // Tanda ! berarti kita yakin elemen ini ada (karena i < length)
+    cetakBaris(daftarTransaksi[i]!);
+  }
+  // Total pendapatan awalnya 0 lalu dijumlahkan satu per satu
+  let totalPendapatan: number = 0;
+  // LOOP for...of: menjumlahkan totalBayar semua transaksi (compound +=)
+  for (const t of daftarTransaksi) {
+    totalPendapatan += t.totalBayar;
+  }
+  // Menampilkan ringkasan jumlah data dan total pendapatan
+  console.log("-".repeat(65));
+  console.log("Jumlah transaksi : " + daftarTransaksi.length);
+  console.log("Total pendapatan : " + formatRupiah(totalPendapatan));
 }
-
-// (SEMENTARA / STUB) Dita akan mengganti fungsi ini
+ 
+// Fungsi menampilkan detail satu transaksi berdasarkan id (tanpa parameter, void)
 function tampilDetail(): void {
-  console.log("Fitur Read detail belum dikerjakan.");
+  // Judul fitur
+  console.log("\n--- DETAIL TRANSAKSI BERDASARKAN ID ---");
+  // Jika data kosong, tidak ada yang bisa dicari
+  if (daftarTransaksi.length === 0) {
+    console.log("Belum ada data transaksi parkir.");
+    return;
+  }
+  // Membaca id yang dicari lalu dijadikan huruf besar agar tidak sensitif huruf
+  const idCari: string = tanya("Masukkan ID (contoh TRX-001) : ").trim().toUpperCase();
+  // Mencari transaksi dengan id yang sama memakai find
+  const t: TransaksiParkir | undefined = daftarTransaksi.find((x) => x.id === idCari);
+  // Jika tidak ditemukan, tampilkan pesan khusus
+  if (t === undefined) {
+    console.log("ID " + idCari + " tidak ditemukan.");
+    return;
+  }
+  // Menghitung ulang rincian biaya untuk ditampilkan
+  const r: RincianBiaya = hitungBiaya(t.kendaraan, t.hari, t.lamaMenit, t.member);
+  // Menampilkan seluruh properti data
+  console.log("ID               : " + t.id);
+  console.log("Plat nomor       : " + t.platNomor);
+  console.log("Kendaraan        : " + namaKendaraan(t.kendaraan));
+  console.log("Hari             : " + namaHari(t.hari));
+  console.log("Lama parkir      : " + t.lamaMenit + " menit (" + r.jam + " jam)");
+  console.log("Member           : " + (t.member ? "Ya" : "Tidak"));
+  console.log("Biaya tambahan   : " + formatRupiah(r.tambahanHari));
+  console.log("Diskon member    : " + r.diskonPersen + "%");
+  // Keterangan jam pertama gratis hanya tampil jika berhak
+  if (r.gratisJam1) {
+    console.log("Keterangan       : Jam pertama gratis");
+  }
+  console.log("TOTAL BAYAR      : " + formatRupiah(t.totalBayar));
 }
 
 // (SEMENTARA / STUB) Dita akan mengganti fungsi ini
