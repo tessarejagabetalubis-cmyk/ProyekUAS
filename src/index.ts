@@ -493,9 +493,55 @@ function tampilDetail(): void {
   console.log("TOTAL BAYAR      : " + formatRupiah(t.totalBayar));
 }
 
-// (SEMENTARA / STUB) Dita akan mengganti fungsi ini
+// Fungsi mengubah transaksi berdasarkan id (tanpa parameter, void)
 function ubahData(): void {
-  console.log("Fitur Update belum dikerjakan.");
+  // Judul fitur
+  console.log("\n--- UBAH TRANSAKSI PARKIR ---");
+  // Jika data kosong, tidak ada yang bisa diubah
+  if (daftarTransaksi.length === 0) {
+    console.log("Belum ada data transaksi parkir.");
+    return;
+  }
+  // Membaca id yang akan diubah
+  const idCari: string = tanya("Masukkan ID yang diubah : ").trim().toUpperCase();
+  // Mencari posisi data di array memakai findIndex (hasil -1 jika tidak ada)
+  const posisi: number = daftarTransaksi.findIndex((x) => x.id === idCari);
+  // Jika tidak ditemukan, tampilkan pesan lalu keluar
+  if (posisi === -1) {
+    console.log("ID " + idCari + " tidak ditemukan.");
+    return;
+  }
+  // Mengambil data lama dari array
+  const lama: TransaksiParkir | undefined = daftarTransaksi[posisi];
+  // Pengaman: jika entah mengapa tidak ada, hentikan fungsi
+  if (lama === undefined) {
+    return;
+  }
+  // Menampilkan data lama terlebih dahulu
+  console.log("Data lama:");
+  cetakJudulTabel();
+  cetakBaris(lama);
+  console.log("(Tekan Enter untuk melewati kolom yang tidak diubah)\n");
+  // Membaca nilai baru; kolom kosong memakai nilai lama
+  const platBaru: string = bacaPlat(true, lama.platNomor);
+  const kendaraanBaru: number = bacaAngka("Kendaraan (1-3) [" + namaKendaraan(lama.kendaraan) + "] : ", 1, 3, true, lama.kendaraan);
+  const hariBaru: number = bacaAngka("Hari (1-3) [" + namaHari(lama.hari) + "] : ", 1, 3, true, lama.hari);
+  const menitBaru: number = bacaAngka("Lama parkir menit [" + lama.lamaMenit + "] : ", 1, MAKS_MENIT, true, lama.lamaMenit);
+  const memberBaru: boolean = bacaYaTidak("Member? y/t [" + (lama.member ? "y" : "t") + "] : ", true, lama.member);
+  // Menghitung ulang total bayar dengan data baru
+  const rincian: RincianBiaya = hitungBiaya(kendaraanBaru, hariBaru, menitBaru, memberBaru);
+  // Menimpa data lama di array dengan data baru (id tetap sama)
+  daftarTransaksi[posisi] = {
+    id: lama.id,
+    platNomor: platBaru,
+    kendaraan: kendaraanBaru,
+    hari: hariBaru,
+    lamaMenit: menitBaru,
+    member: memberBaru,
+    totalBayar: rincian.total,
+  };
+  // Memberi tahu pengguna bahwa data berhasil diubah
+  console.log("\nData " + lama.id + " berhasil diubah. Total baru: " + formatRupiah(rincian.total));
 }
 
 // #####################################################################
