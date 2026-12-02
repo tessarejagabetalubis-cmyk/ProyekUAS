@@ -552,9 +552,39 @@ function ubahData(): void {
 // BAGIAN 5 - TESSA: Fitur Delete (hapus data) dan Search (pencarian)
 // =====================================================================
 
-// (SEMENTARA / STUB) Tessa akan mengganti fungsi ini
+// Fungsi menghapus transaksi berdasarkan id dengan konfirmasi (tanpa parameter, void)
 function hapusData(): void {
-  console.log("Fitur Delete belum dikerjakan.");
+  // Judul fitur
+  console.log("\n--- HAPUS TRANSAKSI PARKIR ---");
+  // Jika data kosong, tidak ada yang bisa dihapus
+  if (daftarTransaksi.length === 0) {
+    console.log("Belum ada data transaksi parkir.");
+    return;
+  }
+  // Membaca id yang akan dihapus
+  const idCari: string = tanya("Masukkan ID yang dihapus : ").trim().toUpperCase();
+  // Mencari posisi data memakai findIndex
+  const posisi: number = daftarTransaksi.findIndex((x) => x.id === idCari);
+  // Jika tidak ditemukan, tampilkan pesan lalu keluar
+  if (posisi === -1) {
+    console.log("ID " + idCari + " tidak ditemukan.");
+    return;
+  }
+  // Menampilkan data yang akan dihapus agar pengguna yakin
+  cetakJudulTabel();
+  // Tanda ! berarti kita yakin data ini ada (posisi sudah dicek bukan -1)
+  cetakBaris(daftarTransaksi[posisi]!);
+  // Meminta konfirmasi Y/N sebelum menghapus
+  const yakin: boolean = bacaYaTidak("Yakin hapus data ini? (y/t) : ");
+  // Jika pengguna menjawab y, hapus data
+  if (yakin) {
+    // splice(posisi, 1) membuang 1 elemen pada posisi tersebut
+    daftarTransaksi.splice(posisi, 1);
+    console.log("Data " + idCari + " berhasil dihapus.");
+  } else {
+    // Jika menjawab t, data tetap aman
+    console.log("Penghapusan dibatalkan.");
+  }
 }
 
 // (SEMENTARA / STUB) Tessa akan mengganti fungsi ini
