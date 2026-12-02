@@ -563,6 +563,7 @@ function tampilMenu(): void {
   console.log("5. Hapus transaksi (Delete)");
   console.log("6. Cari transaksi (Search)");
   console.log("0. Keluar");
+  console.log("Data tersimpan : " + daftarTransaksi.length + " transaksi");
   console.log("==================================");
 }
 
