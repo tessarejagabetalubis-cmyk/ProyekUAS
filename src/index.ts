@@ -587,9 +587,41 @@ function hapusData(): void {
   }
 }
 
-// (SEMENTARA / STUB) Tessa akan mengganti fungsi ini
+// Fungsi mencari data berdasarkan kata kunci plat + filter kendaraan + filter member
 function cariData(): void {
-  console.log("Fitur Search belum dikerjakan.");
+  // Judul fitur
+  console.log("\n--- CARI TRANSAKSI PARKIR ---");
+  // Membaca kata kunci (kosong berarti semua plat) dan diubah ke huruf kecil
+  const kataKunci: string = tanya("Kata kunci plat (Enter = semua) : ").trim().toLowerCase();
+  // Filter 1: jenis kendaraan, 0 berarti semua jenis
+  const filterKendaraan: number = bacaAngka("Filter kendaraan (0=Semua, 1=Motor, 2=Mobil, 3=Bus) : ", 0, 3);
+  // Filter 2: status member, 0 = semua, 1 = member saja, 2 = non-member saja
+  const filterMember: number = bacaAngka("Filter member (0=Semua, 1=Member, 2=Non-member) : ", 0, 2);
+ 
+  // Menyaring array memakai filter dengan tiga syarat yang harus terpenuhi bersamaan
+  const hasil: TransaksiParkir[] = daftarTransaksi.filter((t) => {
+    // Syarat 1: plat mengandung kata kunci tanpa membedakan huruf besar/kecil
+    const cocokPlat: boolean = t.platNomor.toLowerCase().includes(kataKunci);
+    // Syarat 2: jenis kendaraan sesuai filter (atau filter = semua)
+    const cocokKendaraan: boolean = filterKendaraan === 0 || t.kendaraan === filterKendaraan;
+    // Syarat 3: status member sesuai filter (atau filter = semua)
+    const cocokMember: boolean =
+      filterMember === 0 || (filterMember === 1 && t.member) || (filterMember === 2 && !t.member);
+    // Data lolos jika ketiga syarat terpenuhi
+    return cocokPlat && cocokKendaraan && cocokMember;
+  });
+ 
+  // Jika tidak ada hasil, tampilkan pesan lalu keluar
+  if (hasil.length === 0) {
+    console.log("\nData tidak ditemukan.");
+    return;
+  }
+  // Menampilkan jumlah hasil pencarian
+  console.log("\nDitemukan " + hasil.length + " data:");
+  // Menampilkan judul kolom
+  cetakJudulTabel();
+  // LOOP forEach: mencetak setiap hasil pencarian
+  hasil.forEach((t) => cetakBaris(t));
 }
 
 // #####################################################################
