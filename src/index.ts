@@ -494,9 +494,55 @@ function tampilDetail(): void {
   console.log("TOTAL BAYAR      : " + formatRupiah(t.totalBayar));
 }
 
-// (SEMENTARA / STUB) Dita akan mengganti fungsi ini
+// Fungsi mengubah transaksi berdasarkan id (tanpa parameter, void)
 function ubahData(): void {
-  console.log("Fitur Update belum dikerjakan.");
+  // Judul fitur
+  console.log("\n--- UBAH TRANSAKSI PARKIR ---");
+  // Jika data kosong, tidak ada yang bisa diubah
+  if (daftarTransaksi.length === 0) {
+    console.log("Belum ada data transaksi parkir.");
+    return;
+  }
+  // Membaca id yang akan diubah
+  const idCari: string = tanya("Masukkan ID yang diubah : ").trim().toUpperCase();
+  // Mencari posisi data di array memakai findIndex (hasil -1 jika tidak ada)
+  const posisi: number = daftarTransaksi.findIndex((x) => x.id === idCari);
+  // Jika tidak ditemukan, tampilkan pesan lalu keluar
+  if (posisi === -1) {
+    console.log("ID " + idCari + " tidak ditemukan.");
+    return;
+  }
+  // Mengambil data lama dari array
+  const lama: TransaksiParkir | undefined = daftarTransaksi[posisi];
+  // Pengaman: jika entah mengapa tidak ada, hentikan fungsi
+  if (lama === undefined) {
+    return;
+  }
+  // Menampilkan data lama terlebih dahulu
+  console.log("Data lama:");
+  cetakJudulTabel();
+  cetakBaris(lama);
+  console.log("(Tekan Enter untuk melewati kolom yang tidak diubah)\n");
+  // Membaca nilai baru; kolom kosong memakai nilai lama
+  const platBaru: string = bacaPlat(true, lama.platNomor);
+  const kendaraanBaru: number = bacaAngka("Kendaraan (1-3) [" + namaKendaraan(lama.kendaraan) + "] : ", 1, 3, true, lama.kendaraan);
+  const hariBaru: number = bacaAngka("Hari (1-3) [" + namaHari(lama.hari) + "] : ", 1, 3, true, lama.hari);
+  const menitBaru: number = bacaAngka("Lama parkir menit [" + lama.lamaMenit + "] : ", 1, MAKS_MENIT, true, lama.lamaMenit);
+  const memberBaru: boolean = bacaYaTidak("Member? y/t [" + (lama.member ? "y" : "t") + "] : ", true, lama.member);
+  // Menghitung ulang total bayar dengan data baru
+  const rincian: RincianBiaya = hitungBiaya(kendaraanBaru, hariBaru, menitBaru, memberBaru);
+  // Menimpa data lama di array dengan data baru (id tetap sama)
+  daftarTransaksi[posisi] = {
+    id: lama.id,
+    platNomor: platBaru,
+    kendaraan: kendaraanBaru,
+    hari: hariBaru,
+    lamaMenit: menitBaru,
+    member: memberBaru,
+    totalBayar: rincian.total,
+  };
+  // Memberi tahu pengguna bahwa data berhasil diubah
+  console.log("\nData " + lama.id + " berhasil diubah. Total baru: " + formatRupiah(rincian.total));
 }
 
 // #####################################################################
@@ -507,14 +553,76 @@ function ubahData(): void {
 // BAGIAN 5 - TESSA: Fitur Delete (hapus data) dan Search (pencarian)
 // =====================================================================
 
-// (SEMENTARA / STUB) Tessa akan mengganti fungsi ini
+// Fungsi menghapus transaksi berdasarkan id dengan konfirmasi (tanpa parameter, void)
 function hapusData(): void {
-  console.log("Fitur Delete belum dikerjakan.");
+  // Judul fitur
+  console.log("\n--- HAPUS TRANSAKSI PARKIR ---");
+  // Jika data kosong, tidak ada yang bisa dihapus
+  if (daftarTransaksi.length === 0) {
+    console.log("Belum ada data transaksi parkir.");
+    return;
+  }
+  // Membaca id yang akan dihapus
+  const idCari: string = tanya("Masukkan ID yang dihapus : ").trim().toUpperCase();
+  // Mencari posisi data memakai findIndex
+  const posisi: number = daftarTransaksi.findIndex((x) => x.id === idCari);
+  // Jika tidak ditemukan, tampilkan pesan lalu keluar
+  if (posisi === -1) {
+    console.log("ID " + idCari + " tidak ditemukan.");
+    return;
+  }
+  // Menampilkan data yang akan dihapus agar pengguna yakin
+  cetakJudulTabel();
+  // Tanda ! berarti kita yakin data ini ada (posisi sudah dicek bukan -1)
+  cetakBaris(daftarTransaksi[posisi]!);
+  // Meminta konfirmasi Y/N sebelum menghapus
+  const yakin: boolean = bacaYaTidak("Yakin hapus data ini? (y/t) : ");
+  // Jika pengguna menjawab y, hapus data
+  if (yakin) {
+    // splice(posisi, 1) membuang 1 elemen pada posisi tersebut
+    daftarTransaksi.splice(posisi, 1);
+    console.log("Data " + idCari + " berhasil dihapus.");
+  } else {
+    // Jika menjawab t, data tetap aman
+    console.log("Penghapusan dibatalkan.");
+  }
 }
 
-// (SEMENTARA / STUB) Tessa akan mengganti fungsi ini
+// Fungsi mencari data berdasarkan kata kunci plat + filter kendaraan + filter member
 function cariData(): void {
-  console.log("Fitur Search belum dikerjakan.");
+  // Judul fitur
+  console.log("\n--- CARI TRANSAKSI PARKIR ---");
+  // Membaca kata kunci (kosong berarti semua plat) dan diubah ke huruf kecil
+  const kataKunci: string = tanya("Kata kunci plat (Enter = semua) : ").trim().toLowerCase();
+  // Filter 1: jenis kendaraan, 0 berarti semua jenis
+  const filterKendaraan: number = bacaAngka("Filter kendaraan (0=Semua, 1=Motor, 2=Mobil, 3=Bus) : ", 0, 3);
+  // Filter 2: status member, 0 = semua, 1 = member saja, 2 = non-member saja
+  const filterMember: number = bacaAngka("Filter member (0=Semua, 1=Member, 2=Non-member) : ", 0, 2);
+ 
+  // Menyaring array memakai filter dengan tiga syarat yang harus terpenuhi bersamaan
+  const hasil: TransaksiParkir[] = daftarTransaksi.filter((t) => {
+    // Syarat 1: plat mengandung kata kunci tanpa membedakan huruf besar/kecil
+    const cocokPlat: boolean = t.platNomor.toLowerCase().includes(kataKunci);
+    // Syarat 2: jenis kendaraan sesuai filter (atau filter = semua)
+    const cocokKendaraan: boolean = filterKendaraan === 0 || t.kendaraan === filterKendaraan;
+    // Syarat 3: status member sesuai filter (atau filter = semua)
+    const cocokMember: boolean =
+      filterMember === 0 || (filterMember === 1 && t.member) || (filterMember === 2 && !t.member);
+    // Data lolos jika ketiga syarat terpenuhi
+    return cocokPlat && cocokKendaraan && cocokMember;
+  });
+ 
+  // Jika tidak ada hasil, tampilkan pesan lalu keluar
+  if (hasil.length === 0) {
+    console.log("\nData tidak ditemukan.");
+    return;
+  }
+  // Menampilkan jumlah hasil pencarian
+  console.log("\nDitemukan " + hasil.length + " data:");
+  // Menampilkan judul kolom
+  cetakJudulTabel();
+  // LOOP forEach: mencetak setiap hasil pencarian
+  hasil.forEach((t) => cetakBaris(t));
 }
 
 // #####################################################################
