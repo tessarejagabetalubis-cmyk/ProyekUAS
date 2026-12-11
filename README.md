@@ -68,31 +68,6 @@ ProyekUAS/
 
 `src/index.ts` dibagi per bagian: struktur data dan fungsi bantu (validasi input), `hitungBiaya`, Create, Read dan Update, Delete dan Search, lalu data awal dan menu utama.
 
-## Screenshot
-
-**Menu utama**
-
-![Menu utama](docs/screenshots/menu-utama.png)
-
-**Create**
-
-![Create](docs/screenshots/create.png)
-
-**Read**
-
-![Read](docs/screenshots/read.png)
-
-**Update**
-
-![Update](docs/screenshots/update.png)
-
-**Delete**
-
-![Delete](docs/screenshots/delete.png)
-
-**Search**
-
-![Search](docs/screenshots/search.png)
 
 ## Anggota dan Kontribusi
 
