@@ -25,7 +25,15 @@ Proyek ini merupakan pengembangan dari proyek UTS "Kasir Tarif Parkir", yang seb
 
 Penanganan kasus tepi: pesan khusus saat data kosong, saat ID tidak ditemukan, dan saat input tidak valid (kosong, bukan angka, negatif, di luar rentang). Program tidak berhenti ketika input salah.
 
+<<<<<<< HEAD
 ## Aturan Tarif
+=======
+| Nama | Akun GitHub | Fitur / Bagian Kode yang Dikerjakan | Link Pull Request Utama |
+|------|-------------|--------------------------------------|--------------------------|
+| Tessa Reja Gabeta Lubis | @tessarejagabetalubis-cmyk | Fitur Delete, fitur Search (kata kunci dan filter tambahan), integrasi operator dan materi pemrograman, serta penyusunan README.md. | https://github.com/tessarejagabetalubis-cmyk/ProyekUAS/pull/26 |
+| Aditiya Dwi Paramita | @ditaparamita | Fitur Read (menampilkan seluruh data dan detail berdasarkan ID), fitur Update, pengujian kedua fitur, serta pembuatan flowchart menu utama. |  https://github.com/tessarejagabetalubis-cmyk/ProyekUAS/pull/24 |
+| Elsha Putri Rahmadani | @elsharmdn | Setup repository GitHub, struktur project, desain struktur data dan properti, menu utama (loop), fitur Create, serta validasi input.| (Menyusul) |  
+>>>>>>> origin/develop
 
 | Kendaraan | Jam pertama | Jam berikutnya |
 |---|---|---|
