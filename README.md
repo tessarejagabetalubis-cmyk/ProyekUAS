@@ -98,7 +98,7 @@ ProyekUAS/
 
 | Nama | NIM | Akun GitHub | Fitur / Bagian Kode yang Dikerjakan | Pull Request Utama |
 |---|---|---|---|---|
-| Tessa Reja Gabeta Lubis | 263140701111054 | [@tessarejagabetalubis-cmyk](https://github.com/tessarejagabetalubis-cmyk) | Setup repository GitHub, fitur Delete, fitur Search (kata kunci dan filter tambahan), integrasi operator dan materi pemrograman, serta penyusunan README.md | [ganti link PR](https://github.com/tessarejagabetalubis-cmyk/ProyekUAS/pull/the 2pm 9) |
+| Tessa Reja Gabeta Lubis | 263140701111054 | [@tessarejagabetalubis-cmyk](https://github.com/tessarejagabetalubis-cmyk) | Setup repository GitHub, fitur Delete, fitur Search (kata kunci dan filter tambahan), integrasi operator dan materi pemrograman, serta penyusunan README.md | [ganti link PR](https://github.com/tessarejagabetalubis-cmyk/ProyekUAS/pull/29) |
 | Aditya Dwi Paramita | 263140701111045 | [@ditaparamita](https://github.com/ditaparamita) | Fitur Read (menampilkan seluruh data dan detail berdasarkan ID), fitur Update, pengujian kedua fitur, serta pembuatan flowchart menu utama | [ganti link PR](https://github.com/tessarejagabetalubis-cmyk/ProyekUAS/pull/24) |
 | Elsha Putri Rahmadani | 263140701111040 | [@elsharmdn](https://github.com/elsharmdn) | Struktur project, desain struktur data dan properti, menu utama (loop), fitur Create, serta validasi input | [ganti link PR](https://github.com/tessarejagabetalubis-cmyk/ProyekUAS/pull/22) |
 
